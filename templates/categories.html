@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Категории - Учебный Flask-блог{% endblock %}
+
+{% block content %}
+    <div class="row g-4">
+        <section class="col-lg-7">
+            <h1 class="h2 mb-4">Категории</h1>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Родитель</th>
+                            <th>Посты</th>
+                            <th>Описание</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for category in categories %}
+                            <tr>
+                                <td><a href="{{ url_for('index', category=category.id) }}">{{ category.name }}</a></td>
+                                <td>{{ category.parent_name or "—" }}</td>
+                                <td>{{ category.post_count }}</td>
+                                <td>{{ category.description or "—" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <aside class="col-lg-5">
+            <div class="form-shell">
+                <h2 class="h4 mb-3">Новая категория</h2>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Название</label>
+                        <input class="form-control" id="name" name="name" required minlength="2">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="parent_id">Родительская категория</label>
+                        <select class="form-select" id="parent_id" name="parent_id">
+                            <option value="">Нет</option>
+                            {% for category in categories %}
+                                <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Описание</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Добавить</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

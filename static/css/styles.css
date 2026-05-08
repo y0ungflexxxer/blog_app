@@ -1,0 +1,145 @@
+:root {
+    color-scheme: light;
+    --ink: #202124;
+    --muted: #5f6368;
+    --line: #dfe3e8;
+    --surface: #ffffff;
+    --soft: #f6f8fb;
+    --accent: #2563eb;
+    --accent-2: #0f766e;
+}
+
+body {
+    background: var(--soft);
+    color: var(--ink);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.flash-stack {
+    margin-bottom: 1.5rem;
+}
+
+.search-form {
+    width: min(100%, 420px);
+}
+
+.post-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.post-item,
+.form-shell,
+.sidebar-block,
+.post-detail,
+.empty-state,
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.post-item,
+.form-shell,
+.sidebar-block,
+.post-detail,
+.empty-state {
+    padding: 1.25rem;
+}
+
+.post-item p,
+.post-body {
+    line-height: 1.7;
+}
+
+.display-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    margin: 0 0 .5rem;
+}
+
+.sidebar-block + .sidebar-block {
+    margin-top: 1rem;
+}
+
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border: 1px solid #b7d8d4;
+    background: #edf8f6;
+    color: #0f514b;
+    border-radius: 999px;
+    padding: .35rem .65rem;
+    font-size: .92rem;
+}
+
+.tag-pill span {
+    color: var(--muted);
+}
+
+.tag-line {
+    color: var(--accent-2);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    padding: 1rem;
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 2rem;
+}
+
+.post-body pre {
+    background: #111827;
+    color: #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+}
+
+.list-group-item.active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+@media (max-width: 767px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .post-item,
+    .form-shell,
+    .sidebar-block,
+    .post-detail,
+    .empty-state {
+        padding: 1rem;
+    }
+}

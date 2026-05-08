@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка сервера - Учебный Flask-блог{% endblock %}
+
+{% block content %}
+    <div class="empty-state">
+        <h1 class="h3">Ошибка сервера</h1>
+        <p class="text-secondary">Что-то пошло не так при обработке запроса.</p>
+        <a class="btn btn-primary" href="{{ url_for('index') }}">На главную</a>
+    </div>
+{% endblock %}

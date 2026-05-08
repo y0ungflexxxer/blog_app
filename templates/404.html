@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена - Учебный Flask-блог{% endblock %}
+
+{% block content %}
+    <div class="empty-state">
+        <h1 class="h3">Страница не найдена</h1>
+        <p class="text-secondary">Возможно, пост был удалён или адрес введён с ошибкой.</p>
+        <a class="btn btn-primary" href="{{ url_for('index') }}">На главную</a>
+    </div>
+{% endblock %}

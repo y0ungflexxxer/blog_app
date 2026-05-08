@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика - Учебный Flask-блог{% endblock %}
+
+{% block content %}
+    <h1 class="h2 mb-4">Статистика</h1>
+    <div class="stats-grid mb-4">
+        <div class="stat-card">
+            <span>Посты</span>
+            <strong>{{ stats.posts }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Черновики</span>
+            <strong>{{ stats.drafts }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Категории</span>
+            <strong>{{ stats.categories }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Теги</span>
+            <strong>{{ stats.tags }}</strong>
+        </div>
+    </div>
+    <section>
+        <h2 class="h4">Популярные теги</h2>
+        <div class="tag-cloud">
+            {% for tag in popular_tags %}
+                <a class="tag-pill" href="{{ url_for('posts_by_tag', tag_id=tag.id) }}">#{{ tag.name }} <span>{{ tag.post_count }}</span></a>
+            {% else %}
+                <p class="text-secondary">Теги пока не используются.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

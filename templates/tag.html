@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ tag.name }} - Учебный Flask-блог{% endblock %}
+
+{% block content %}
+    <h1 class="h2 mb-4">Посты с тегом #{{ tag.name }}</h1>
+    <div class="post-list">
+        {% for post in posts %}
+            <article class="post-item">
+                <h2 class="h4"><a href="{{ url_for('post_detail', post_id=post.id, slug=post.slug) }}">{{ post.title }}</a></h2>
+                <div class="small text-secondary mb-2">{{ post.created_at }}{% if post.category_name %} · {{ post.category_name }}{% endif %}</div>
+                <p class="mb-0">{{ post.content[:240] }}{% if post.content|length > 240 %}...{% endif %}</p>
+            </article>
+        {% else %}
+            <div class="empty-state">Для этого тега пока нет опубликованных постов.</div>
+        {% endfor %}
+    </div>
+{% endblock %}

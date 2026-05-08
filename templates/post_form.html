@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} пост - Учебный Flask-блог{% endblock %}
+
+{% block content %}
+    <div class="form-shell">
+        <h1 class="h2 mb-4">{{ action }} пост</h1>
+        <form method="post" novalidate>
+            {% set title_value = request.form.title if request.method == 'POST' else (post.title if post else '') %}
+            {% set content_value = request.form.content if request.method == 'POST' else (post.content if post else '') %}
+            {% set tags_value = request.form.tags if request.method == 'POST' else tag_string %}
+            <div class="mb-3">
+                <label class="form-label" for="title">Заголовок</label>
+                <input class="form-control" id="title" name="title" required minlength="3" value="{{ title_value }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="category_id">Категория</label>
+                <select class="form-select" id="category_id" name="category_id">
+                    <option value="">Без категории</option>
+                    {% for category in categories %}
+                        {% set selected_value = request.form.category_id or (post.category_id if post else '') %}
+                        <option value="{{ category.id }}" {% if selected_value|string == category.id|string %}selected{% endif %}>
+                            {% if category.parent_id %}↳ {% endif %}{{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="tags">Теги</label>
+                <input class="form-control" id="tags" name="tags" placeholder="flask, sqlite, учеба" value="{{ tags_value }}">
+                <div class="form-text">Введите теги через запятую. Новые теги будут созданы автоматически.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="content">Текст</label>
+                <textarea class="form-control" id="content" name="content" rows="12" required minlength="10">{{ content_value }}</textarea>
+            </div>
+            <div class="form-check form-switch mb-4">
+                {% set is_published = request.form.get('published') == 'on' if request.method == 'POST' else (post.published if post else 1) %}
+                <input class="form-check-input" id="published" name="published" type="checkbox" {% if is_published %}checked{% endif %}>
+                <label class="form-check-label" for="published">Опубликовать пост</label>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary" type="submit">{{ action }}</button>
+                <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Отмена</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
